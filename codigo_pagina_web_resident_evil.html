@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resident Evil 4 · Tributo de fans</title>
+<meta name="claude:search" content="Página de fans no oficial dedicada a Resident Evil 4, el juego de survival horror de Capcom lanzado en 2005 y reimaginado en 2023. Incluye un resumen de la premisa escrito en palabras propias, una comparación entre el original y la remake, las mecánicas principales y datos generales. Diseño oscuro con una aldea animada en la portada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root {
+  --bg: #0b0a08;
+  --bg-2: #15120d;
+  --text: #efe6d2;
+  --muted: #a39a86;
+  --amber: #f0a13a;
+  --line: rgba(239, 230, 210, .12);
+  --header-bg: rgba(11, 10, 8, .86);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0a08;
+    --bg-2: #15120d;
+    --text: #efe6d2;
+    --muted: #a39a86;
+    --amber: #f0a13a;
+    --line: rgba(239, 230, 210, .12);
+    --header-bg: rgba(11, 10, 8, .86);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0a08;
+  --bg-2: #15120d;
+  --text: #efe6d2;
+  --muted: #a39a86;
+  --amber: #f0a13a;
+  --line: rgba(239, 230, 210, .12);
+  --header-bg: rgba(11, 10, 8, .86);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+}
+
+body {
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--header-bg);
+}
+
+h1, h2, h3 {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: .02em;
+}
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+h3 { font-size: 1.3rem; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+section { padding: 100px 0; }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.section-head { max-width: 640px; margin-bottom: 44px; }
+
+/* Topbar */
+.topbar {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px clamp(20px, 4vw, 48px);
+  background: linear-gradient(180deg, var(--header-bg), transparent);
+}
+.brand {
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.brand span { color: var(--amber); }
+.links {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+}
+.links a {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color .2s;
+}
+.links a:hover { color: var(--text); }
+@media (max-width: 760px) {
+  .links { display: none; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  font-size: .88rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: transform .2s, background .2s, border-color .2s, color .2s;
+}
+.btn.primary { background: var(--amber); color: #120d07; }
+.btn.primary:hover { transform: translateY(-2px); background: #ffb355; }
+.btn.ghost { border-color: var(--line); color: var(--text); }
+.btn.ghost:hover { border-color: var(--text); }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 130px 0 80px;
+  background:
+    radial-gradient(ellipse 50% 60% at 72% 75%, rgba(240, 161, 58, .20), transparent 70%),
+    linear-gradient(180deg, #07060a 0%, #1a130d 100%);
+}
+.scene {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 1000px);
+  height: auto;
+  z-index: 1;
+}
+.lamp { animation: flick 3.2s infinite; }
+@keyframes flick {
+  0%, 100% { opacity: 1; }
+  30% { opacity: .7; }
+  33% { opacity: 1; }
+  60% { opacity: .85; }
+}
+.fog {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: 12%;
+  height: 160px;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, rgba(200, 190, 170, .16), transparent 70%);
+  animation: drift 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.hero-text { max-width: 600px; }
+.title {
+  font-size: clamp(2.8rem, 7.5vw, 5.8rem);
+  line-height: .98;
+  color: #f4ead6;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, .6);
+}
+.lead {
+  margin: 24px 0 34px;
+  max-width: 520px;
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+  color: var(--muted);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+@media (max-width: 820px) {
+  .scene { opacity: .22; width: 140%; right: -20%; }
+}
+
+/* Premisa */
+.prose {
+  max-width: 720px;
+}
+.prose p {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+.prose p:first-of-type { margin-top: 0; }
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+.card {
+  padding: 36px 30px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.year {
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.card h3 { margin: 10px 0 0; }
+.card p {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+/* Mecánicas */
+.mechs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+.mech {
+  padding: 28px 26px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--amber);
+  border-radius: 6px;
+}
+.num {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--amber);
+}
+.mech h3 { margin: 10px 0 10px; font-size: 1.15rem; }
+.mech p {
+  color: var(--muted);
+  font-size: .97rem;
+}
+
+/* Datos */
+.ficha {
+  max-width: 640px;
+  border-top: 1px solid var(--line);
+}
+.ficha div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ficha dt {
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ficha dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Aviso */
+footer {
+  padding: 36px clamp(20px, 4vw, 40px) calc(40px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  border-top: 1px solid var(--line);
+}
+footer p + p { margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lamp, .fog { animation: none; }
+  .btn { transition: none; }
+}
+/* Personajes: tabla y figura */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 44px;
+  border-radius: 6px;
+}
+.chars-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: .96rem;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 2px solid var(--amber);
+}
+.chars-table th,
+.chars-table td {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.chars-table th {
+  font-family: Cinzel, Georgia, serif;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  color: var(--amber);
+  background: #1f1911;
+}
+.chars-table td {
+  color: var(--muted);
+}
+.chars-table tbody tr {
+  transition: background .25s, color .25s;
+}
+.chars-table tbody tr:hover {
+  background: rgba(240, 161, 58, .14);
+}
+.chars-table tbody tr:hover td {
+  color: var(--text);
+}
+.chars-table tbody tr:hover td:first-child {
+  color: var(--amber);
+  font-weight: 800;
+}
+.fig {
+  margin: 56px auto 0;
+  text-align: center;
+}
+.fig img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.fig figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#inicio">Resident Evil 4 <span>· Tributo</span></a>
+  <ul class="links">
+    <li><a href="#historia">Premisa</a></li>
+    <li><a href="#versiones">Versiones</a></li>
+    <li><a href="#mecanicas">Mecánicas</a></li>
+    <li><a href="#datos">Datos</a></li>
+    <li><a href="https://claude.ai/artifact/9jgVtfnHTmJ2DAy3U1vJXn">Huerta EEST N 1</a></li>
+  </ul>
+</header>
+
+<main>
+
+  <section class="hero" id="inicio" style="padding-bottom:0">
+    <svg class="scene" viewBox="0 0 1000 520" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="lampG">
+          <stop offset="0" stop-color="#ffcf7a" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b0a10"/>
+          <stop offset="1" stop-color="#2a1d14"/>
+        </linearGradient>
+      </defs>
+      <rect width="1000" height="520" fill="url(#skyG)"/>
+      <circle cx="780" cy="130" r="64" fill="#e9dcc0" opacity=".85"/>
+      <path d="M0 330 Q200 250 420 320 T900 300 L1000 300 L1000 520 L0 520 Z" fill="#1d1610"/>
+      <rect x="520" y="230" width="76" height="150" fill="#0f0b08"/>
+      <polygon points="520,230 558,140 596,230" fill="#0f0b08"/>
+      <rect x="546" y="268" width="24" height="34" fill="#ffcf7a" opacity=".9"/>
+      <rect x="110" y="300" width="100" height="90" fill="#120e0a"/>
+      <polygon points="102,300 160,246 218,300" fill="#120e0a"/>
+      <rect x="135" y="325" width="22" height="26" fill="#ffcf7a" opacity=".8"/>
+      <rect x="180" y="325" width="22" height="26" fill="#ffcf7a" opacity=".6"/>
+      <rect x="240" y="330" width="84" height="60" fill="#120e0a"/>
+      <polygon points="232,330 282,286 332,330" fill="#120e0a"/>
+      <rect x="262" y="350" width="20" height="22" fill="#ffcf7a" opacity=".7"/>
+      <rect x="660" y="300" width="110" height="90" fill="#120e0a"/>
+      <polygon points="652,300 715,244 778,300" fill="#120e0a"/>
+      <rect x="685" y="325" width="24" height="28" fill="#ffcf7a" opacity=".8"/>
+      <rect x="735" y="325" width="24" height="28" fill="#ffcf7a" opacity=".5"/>
+      <path d="M0 380 Q500 350 1000 390 L1000 520 L0 520 Z" fill="#0b0805"/>
+      <rect x="418" y="350" width="4" height="36" fill="#0b0805"/>
+      <circle class="lamp" cx="420" cy="350" r="70" fill="url(#lampG)"/>
+      <circle class="lamp" cx="420" cy="350" r="5" fill="#ffe2a8"/>
+    </svg>
+    <div class="fog"></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Tributo de fans · no oficial</p>
+        <h1 class="title">Resident Evil 4</h1>
+        <p class="lead">Un repaso a uno de los juegos de terror y acción más influyentes de su generación, desde la aldea aislada de 2005 hasta su remake de 2023.</p>
+        <div class="cta">
+          <a class="btn primary" href="#historia">Leer la premisa</a>
+          <a class="btn ghost" href="#mecanicas">Ver mecánicas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">01 · La premisa</p>
+        <h2>Un rescate que no sale como se planeó</h2>
+      </div>
+      <div class="prose">
+        <p>Un agente del gobierno llega a una aldea aislada en plena montaña con una misión concreta: rescatar a la hija del presidente, secuestrada por un grupo que controla la zona. Los habitantes no son lo que parecen, y pronto el rescate se convierte en una lucha por sobrevivir en escenarios cada vez más inquietantes.</p>
+        <p>Lo que hizo distinto al juego fue su ritmo. Menos pasillos vacíos y más encuentros que obligan a moverse, apuntar y decidir en segundos. Esa fórmula cambió la forma en que muchos juegos entendieron el miedo: menos oscuridad y más presión.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="versiones" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 · Dos versiones</p>
+        <h2>El original y la remake</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="year">2005 · Original</span>
+          <h3>La versión que lo cambió todo</h3>
+          <p>Lanzada en 2005 para GameCube, marcó un antes y un después en el género. Su cámara por encima del hombro y su combate directo siguen siendo una referencia.</p>
+        </article>
+        <article class="card">
+          <span class="year">2023 · Remake</span>
+          <h3>Reconstruida desde cero</h3>
+          <p>Con un motor gráfico moderno, nueva iluminación y controles renovados, la remake conserva la esencia del original y lo lleva a una atmósfera más sombría.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="mecanicas" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">03 · Mecánicas</p>
+        <h2>Cada decisión cuenta</h2>
+      </div>
+      <div class="mechs">
+        <article class="mech">
+          <span class="num">01</span>
+          <h3>Apuntado por encima del hombro</h3>
+          <p>Disparar exige decidir cuándo moverte y cuándo quedarte quieto. Cada segundo cuenta.</p>
+        </article>
+        <article class="mech">
+          <span class="num">02</span>
+          <h3>Maletín con espacio limitado</h3>
+          <p>Organizar el inventario es parte del juego. Cada objeto ocupa lugar y cada espacio vale.</p>
+        </article>
+        <article class="mech">
+          <span class="num">03</span>
+          <h3>Mercader misterioso</h3>
+          <p>Comprar armas, mejoras y munición entre encuentros puede cambiar el rumbo de toda la partida.</p>
+        </article>
+        <article class="mech">
+          <span class="num">04</span>
+          <h3>Cuerpo a cuerpo</h3>
+          <p>El cuchillo es la última línea de defensa, pero también un recurso para ahorrar munición.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id='personajes'>
+  <div class='wrap'>
+    <div class='section-head'>
+      <p class='eyebrow'>Personajes principales</p>
+      <h2>Quién es quién</h2>
+    </div>
+    <div class='table-wrap'>
+      <table class='chars-table'>
+        <thead>
+          <tr>
+            <th scope='col'>Personaje</th>
+            <th scope='col'>Rol en la historia</th>
+            <th scope='col'>Relación con Leon</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Leon S. Kennedy</td>
+            <td>Agente enviado a rescatar a la hija del presidente</td>
+            <td>Es el personaje que controlás</td>
+          </tr>
+          <tr>
+            <td>Ashley Graham</td>
+            <td>Hija del presidente, secuestrada en la aldea</td>
+            <td>La misión de rescate</td>
+          </tr>
+          <tr>
+            <td>Ada Wong</td>
+            <td>Agente con agenda propia que aparece y desaparece</td>
+            <td>Aliada ambigua</td>
+          </tr>
+          <tr>
+            <td>Jack Krauser</td>
+            <td>Antiguo compañero de Leon convertido en antagonista</td>
+            <td>Rival</td>
+          </tr>
+          <tr>
+            <td>Osmund Saddler</td>
+            <td>Líder de la secta que controla la zona</td>
+            <td>Antagonista principal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class='fig'>
+      <img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzE1MTIwZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNzIiIGZpbGw9IiNmMGExM2EiIG9wYWNpdHk9Ii4xNCIvPjxwYXRoIGQ9Ik03OCA3MFExMDAgMzAgMTIyIDcwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzYTJlMjIiIHN0cm9rZS13aWR0aD0iNiIvPjxyZWN0IHg9Ijg2IiB5PSI2NCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjgiIHJ4PSIyIiBmaWxsPSIjM2EyZTIyIi8+PHJlY3QgeD0iODQiIHk9Ijc0IiB3aWR0aD0iMzIiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjZmZjZjdhIiBvcGFjaXR5PSIuODUiLz48cmVjdCB4PSI3OCIgeT0iNzIiIHdpZHRoPSI0NCIgaGVpZ2h0PSI1NiIgcng9IjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwYTEzYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGVsbGlwc2UgY3g9IjEwMCIgY3k9IjEwNCIgcng9IjciIHJ5PSIxMiIgZmlsbD0iI2ZmZjNjNCIvPjxyZWN0IHg9IjgwIiB5PSIxMjgiIHdpZHRoPSI0MCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyYTIxMTgiLz48cGF0aCBkPSJNNTAgMTUwSDE1MCIgc3Ryb2tlPSIjM2EyZTIyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=' alt='Farol de aceite dibujado con formas simples sobre fondo oscuro, ilustración original' width='200' height='200'>
+      <figcaption>Un farol de aceite, símbolo de las noches en la aldea.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="datos" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 · Datos generales</p>
+        <h2>Ficha rápida</h2>
+      </div>
+      <dl class="ficha">
+        <div><dt>Desarrollador</dt><dd>Capcom</dd></div>
+        <div><dt>Género</dt><dd>Survival horror y acción</dd></div>
+        <div><dt>Jugadores</dt><dd>Un jugador</dd></div>
+        <div><dt>Versión original</dt><dd>2005 · GameCube</dd></div>
+        <div><dt>Remake</dt><dd>2023</dd></div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<section id='colaboraciones'>
+  <div class='wrap'>
+    <div class='section-head'>
+      <p class='eyebrow'>05 · Colaboraciones</p>
+      <h2>Conectado con la huerta</h2>
+    </div>
+    <div class='card'>
+      <span class='year'>Proyecto escolar</span>
+      <h3>Huerta EEST N 1</h3>
+      <p>Esta página está unida a la huerta de la escuela. Entrá para ver los cultivos, el calendario por estación y la filosofía del proyecto.</p>
+      <a class='btn primary' href='https://claude.ai/artifact/9jgVtfnHTmJ2DAy3U1vJXn' style='margin-top:22px'>Ir a la huerta →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Sitio de fans sin afiliación oficial. Resident Evil es propiedad de Capcom.</p>
+  <p><a href="https://claude.ai/artifact/9jgVtfnHTmJ2DAy3U1vJXn">Ir a la página de la huerta EEST N 1</a></p>
+  <p>Textos propios y arte original: no se usan logotipos, imágenes ni personajes oficiales.</p>
+</footer>
+
+</body>
+</html>
